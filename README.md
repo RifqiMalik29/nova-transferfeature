@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nova Frontend Solana Transfer Feature
 
-## Getting Started
+This project provides a frontend interface for transferring SOL (Solana) between wallets. It allows users to view live feeds of new Solana tokens and transfer SOL using the Phantom Wallet.
 
-First, run the development server:
+## Table of Contents
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+* [Project Overview](#project-overview)
+* [Technologies Used](#technologies-used)
+* [Installation](#installation)
+* [Usage](#usage)
+* [Features](#features)
+* [License](#license)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Overview
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The **Nova Frontend Solana Transfer Feature** consists of two main pages:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Cosmo Page**: Displays a live feed of new Solana tokens being created. Tokens are fetched in real-time from the backend using WebSocket.
+2. **Transfer Page**: Allows users to transfer SOL from their Phantom wallet to another wallet. It includes an amount input, wallet address field, and an option to view the estimated value in USD.
 
-## Learn More
+The application communicates with the backend over WebSocket to listen for new tokens and allows users to send transactions using the Solana web3 library.
 
-To learn more about Next.js, take a look at the following resources:
+## Technologies Used
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* **Frontend**:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+  * React
+  * Next.js
+  * TypeScript
+  * Tailwind CSS
+  * WebSocket for real-time data
+  * Phantom Wallet Adapter
+* **Backend**:
 
-## Deploy on Vercel
+  * Golang (GO)
+  * Solana RPC
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Prerequisites
+
+* **Node.js** version 16.x or later
+* **Yarn** or **npm** (package managers)
+* **Solana Phantom Wallet** browser extension
+* **GO** for backend (make sure the backend server is up and running)
+
+### Steps
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/RifqiMalik29/nova-transferfeature.git
+   cd nova-transferfeature
+   ```
+
+2. Install frontend dependencies:
+
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+3. Setup and run the backend. Follow the instructions provided in the [backend repository](https://github.com/u289-bit/trialtask).
+
+4. Start the frontend:
+
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
+
+   The app will now be running at [http://localhost:3000](http://localhost:3000).
+
+## Usage
+
+1. **Cosmo Page**: The page will display a live feed of new tokens minted on the Solana blockchain.
+2. **Transfer Page**:
+
+   * Connect your Phantom wallet.
+   * Input the amount of SOL you want to send.
+   * Provide the recipient's wallet address.
+   * Optionally, view the estimated value in USD.
+   * Click the **Send SOL** button to send the transaction. Once the transaction is sent, you will receive a confirmation message.
+
+## Features
+
+* Real-time token feed from the backend via WebSocket.
+* Transfer SOL between wallets using Phantom Wallet.
+* Show estimated value of SOL in USD via the CoinGecko API.
+* Transaction confirmation and error handling with toast notifications.
